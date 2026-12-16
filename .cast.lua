@@ -1,8 +1,8 @@
--- build.bresilla.com builds this flake's checks on every push, sends each result to
+-- cast.bresilla.com builds this flake's checks on every push, sends each result to
 -- its cache and pins it there, where machines look for kernels and firmware.
-local muros = require("muros")
+local cast = require("cast")
 
-muros.cache = {
+cast.cache = {
     default = "kernels",
     pin = true,
     pin_name = "{name}",
@@ -15,4 +15,4 @@ muros.cache = {
     },
 }
 
-muros.recipe { name = "checks", attribute = "checks" }
+cast.recipe { name = "checks", attribute = "checks" }
