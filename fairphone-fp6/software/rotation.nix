@@ -99,6 +99,20 @@ in
     };
   };
 
+  # The greeter runs its own Hyprland as another user; rotate it the same way.
+  # Its listener needs the accelerometer claim that polkit gives active sessions.
+  security.polkit.extraConfig = lib.mkIf config.programs.hyprland.enable ''
+    polkit.addRule(function(action, subject) {
+      if (action.id == "net.hadess.SensorProxy.claim-sensor" && subject.user == "greeter")
+        return polkit.Result.YES;
+    });
+  '';
+  programs.eva.greeter.extraConfig = lib.mkIf config.programs.hyprland.enable ''
+    hl.on("hyprland.start", function()
+      hl.exec_cmd("${autorotate}/bin/fp6-autorotate")
+    end)
+  '';
+
   systemd.user.services.fp6-autorotate = lib.mkIf config.programs.hyprland.enable {
     description = "Rotate the FP6 display and touchscreen with its orientation";
     wantedBy = [ "graphical-session.target" ];
